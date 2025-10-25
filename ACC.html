@@ -1,0 +1,139 @@
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    background: url('image1.jpg') no-repeat center center/cover;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  /* --- Splash Screen --- */
+  #splash-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); /* semi-transparent black */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    animation: fadeOut 0.6s ease forwards;
+    animation-delay: 0.6s;
+  }
+
+  #splash-screen img {
+    width: 100px;
+    height: auto;
+    margin-bottom: 15px;
+    animation: popIn 0.5s ease;
+  }
+
+  #splash-screen h1 {
+    font-size: 1.8rem;
+    color: #00e0ff;
+    margin-bottom: 6px;
+  }
+
+  #splash-screen p {
+    font-size: 0.9rem;
+    color: #ccc;
+  }
+
+  @keyframes fadeOut {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
+  @keyframes popIn {
+    from {transform: scale(0.5); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+  }
+
+  /* --- Main Page --- */
+  .logo {
+    width: 120px;
+    height: auto;
+    margin-bottom: 15px;
+    animation: fadeIn 2s ease;
+  }
+
+  h1 {
+    font-size: 2rem;
+    letter-spacing: 1px;
+    color: #bad7db;
+    animation: slideUp 1.5s ease;
+  }
+
+  p {
+    font-size: 1rem;
+    color: #eee;
+    max-width: 90%;
+    margin: 15px auto 25px;
+    animation: fadeIn 2.5s ease;
+  }
+
+  .social-links a {
+    color: white;
+    font-size: 1.5rem;
+    margin: 0 10px;
+    transition: 0.3s;
+  }
+
+  .social-links a:hover {
+    color: #00e0ff;
+    transform: scale(1.2);
+  }
+
+  footer {
+    position: relative;
+    bottom: 0;
+    font-size: 0.8rem;
+    color: #ccc;
+    margin-top: 20px;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  @keyframes slideUp {
+    from {transform: translateY(50px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+  }
+
+  /* --- Mobile Responsive --- */
+  @media only screen and (max-width: 480px) {
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    p {
+      font-size: 0.9rem;
+    }
+
+    .logo {
+      width: 90px;
+    }
+
+    .social-links a {
+      font-size: 1.3rem;
+      margin: 0 8px;
+    }
+  }
+</style>

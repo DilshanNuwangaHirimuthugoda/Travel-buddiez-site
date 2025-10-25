@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Buddiez</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Raleway:wght@800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      position: relative;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('image1.jpg') no-repeat center center/cover;
+      opacity: 0.8;  /* Adjust this value between 0 and 1 to change opacity */
+      z-index: -1;
+    }
+
+    /* --- Splash Screen --- */
+    #splash-screen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: black;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      animation: fadeOut 0.6s ease forwards;
+      animation-delay: 0.6s;
+    }
+
+    #splash-screen img {
+      width: 120px;
+      height: auto;
+      margin-bottom: 15px;
+      animation: popIn 0.5s ease;
+    }
+
+    #splash-screen h1 {
+      font-size: 2rem;
+      color: #00e0ff;
+      margin-bottom: 8px;
+    }
+
+    #splash-screen p {
+      font-size: 1rem;
+      color: #ccc;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    @keyframes popIn {
+      from {transform: scale(0.5); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+
+    /* --- Main Page --- */
+    .content-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .content-box {
+      background: rgba(23, 159, 19, 0.13);
+      backdrop-filter: blur(2px);
+      border-radius: 20px;
+      padding: 40px 30px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      animation: fadeIn 1s ease;
+      margin: 20px;
+    }
+
+    .logo {
+      width: 140px;
+      height: auto;
+      margin-bottom: 20px;
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #fcf5f5;
+      text-transform: uppercase;
+      animation: slideUp 1.5s ease;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3),
+                   0 0 40px rgba(255, 255, 255, 0.653);
+      background: linear-gradient(135deg, #faf8f8 0%, #d5eef0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+    }
+
+    h1::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #80dce8, #ffffff);
+      border-radius: 2px;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #f7f2f2;
+      text-shadow: 4px 5px 8px rgba(0, 0, 0, 0.3),
+                   0 0 40px rgba(200, 212, 214, 0.5);
+      max-width: 500px;
+      
+      margin: 15px auto 30px;
+      
+      animation: fadeIn 2.5s ease;
+    }
+
+    .social-links a {
+      font-size: 1.8rem;
+      margin: 0 12px;
+      transition: 0.3s;
+    }
+
+    .social-links a:hover {
+      transform: scale(1.2);
+    }
+
+    /* Social Media Brand Colors */
+    .social-links a .fa-facebook {
+      color: #1877f2;  /* Facebook blue */
+    }
+
+    .social-links a .fa-facebook:hover {
+      color: #1559b8;
+    }
+
+    .social-links a .fa-instagram {
+      color: #e4405f;  /* Instagram pink */
+      background: -webkit-linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .social-links a .fa-instagram:hover {
+      background: -webkit-linear-gradient(45deg, #304293, #403EA3, #62297D, #8F2761, #A62450, #B81616);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .social-links a .fa-whatsapp {
+      color: #25D366;  /* WhatsApp green */
+    }
+
+    .social-links a .fa-whatsapp:hover {
+      color: #128C7E;
+    }
+
+    .social-links a .fa-tiktok {
+      color: #000000;  /* TikTok black */
+      text-shadow: 2px 2px #69C9D0, -2px -2px #EE1D52;
+    }
+
+    .social-links a .fa-tiktok:hover {
+      color: #333333;
+      text-shadow: 2px 2px #4FA8AE, -2px -2px #C91843;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.9rem;
+      color: #a8a8a8;
+      width: 100%;
+      text-align: center;
+      padding: 10px;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes slideUp {
+      from {transform: translateY(50px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+
+    /* --- Media Queries --- */
+    /* Mobile Devices */
+    @media screen and (max-width: 480px) {
+      .content-box {
+        padding: 20px 15px;
+        margin: 10px;
+        border-radius: 15px;
+      }
+      h1 {
+        font-size: 2rem;
+        letter-spacing: 2px;
+      }
+
+      p {
+        font-size: 1rem;
+        padding: 0 20px;
+      }
+
+      .logo {
+        width: 100px;
+      }
+
+      .social-links a {
+        font-size: 1.5rem;
+        margin: 0 8px;
+      }
+
+      header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      nav ul {
+        gap: 15px;
+      }
+
+      nav a {
+        font-size: 0.9rem;
+      }
+
+      #splash-screen img {
+        width: 80px;
+      }
+
+      #splash-screen h1 {
+        font-size: 1.5rem;
+      }
+    }
+
+    /* Tablet Devices */
+    @media screen and (min-width: 481px) and (max-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+
+      p {
+        font-size: 1rem;
+        padding: 0 30px;
+      }
+
+      .logo {
+        width: 120px;
+      }
+
+      header {
+        padding: 15px 30px;
+      }
+
+      nav ul {
+        gap: 20px;
+      }
+
+      nav a {
+        font-size: 1rem;
+      }
+    }
+
+    /* Landscape Tablets and Small Laptops */
+    @media screen and (min-width: 769px) and (max-width: 1024px) {
+      h1 {
+        font-size: 2.8rem;
+      }
+
+      p {
+        font-size: 1.05rem;
+      }
+
+      header {
+        padding: 20px 40px;
+      }
+    }
+
+    /* Handle height-based responsive design */
+    @media screen and (max-height: 600px) {
+      body {
+        padding-top: 60px;
+      }
+
+      .logo {
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        margin-bottom: 10px;
+      }
+
+      p {
+        margin: 10px auto 20px;
+      }
+
+      footer {
+        position: relative;
+        margin-top: 20px;
+      }
+    }
+
+    /* Ensure minimum content spacing */
+    @media screen and (max-height: 400px) {
+      #splash-screen {
+        padding: 10px;
+      }
+
+      #splash-screen img {
+        width: 60px;
+        margin-bottom: 10px;
+      }
+
+      #splash-screen h1 {
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Splash Screen -->
+  <div id="splash-screen">
+    <img src="logo2.jpeg" alt="Brand Logo">
+    <h1>Travel Buddiez</h1>
+    
+  </div>
+
+  <!-- Main Content -->
+  <div id="main-content" style="opacity:0; transition: opacity 0.5s;" class="content-container">
+    <div class="content-box">
+      <img src="logo1.png" alt="Logo" class="logo">
+    <h1>Travel Buddiez</h1>
+    
+    <p>"Discover Sri Lanka’s golden beaches, misty mountains, and vibrant culture. From sun-kissed shores to ancient cities, every corner tells a story of wonder — the Jewel of the Indian Ocean."</p>
+
+    <div class="social-links">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://wa.me/94754727650?text=Hi,%20I'm%20interested%20in%20traveling%20to%20Sri%20Lanka!" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.instagram.com/travel_buddiez_sl/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+    </div>
+    </div>
+
+    <footer>
+      © 2025 Travel Buddiez. All Rights Reserved.
+    </footer>
+  </div>
+
+  <script>
+    // Show main content after splash screen
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        document.getElementById("main-content").style.opacity = "1";
+        document.getElementById("splash-screen").style.display = "none";
+      }, 600); // 0.6 seconds
+    });
+  </script>
+
+</body>
+</html>
